@@ -202,47 +202,47 @@ CERTS = ["CISSP", "CRISC", "CompTIA Network+", "Microsoft Certified: DevOps Engi
          "OCI Architect Associate", "Oracle Certified DevOps Professional"]
 
 # ---------------------------------------------------------------- render
-def links(ls):
-    return "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in ls)
+EMAIL = "deusjoel150@gmail.com"
+
+def a(text, url):
+    return f'<a href="{e(url)}" target="_blank" rel="noopener">{e(text)}</a>'
 
 def product(p):
+    pic = ""
     if p.get("img"):
-        fit = ' class="fit"' if p.get("fit") else ""
-        pic = f'<img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy"{fit}>'
-    else:
-        pic = f'<div class="noimg"><span>{e(p["name"])}</span></div>'
-    return f'''<article class="product">
+        cls = "shot fit" if p.get("fit") else "shot"
+        pic = f'<figure class="{cls}"><img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy"></figure>'
+    lk = " · ".join(a(t, u) for t, u in p["links"])
+    return f'''<article class="work">
   {pic}
-  <div class="body"><span class="tag">{e(p["tag"])}</span><h3>{e(p["name"])}</h3>
-  <p>{e(p["text"])}</p><p class="stack">{e(p["stack"])}</p><div class="links">{links(p["links"])}</div></div>
+  <div class="work-text"><p class="meta">{e(p["tag"])}</p><h3>{e(p["name"])}</h3>
+  <p>{e(p["text"])}</p><p class="mono">{e(p["stack"])}</p>{f'<p class="lk">{lk}</p>' if lk else ""}</div>
 </article>'''
 
-def oss(groups, state):
-    out = []
+def oss(groups):
+    rows = []
     for repo, prs in groups:
-        items = "".join(
-            f'<li><a href="https://github.com/{repo}/pull/{n}" target="_blank" rel="noopener">'
-            f'<span class="num">#{n}</span> {e(t)}</a></li>' for n, t in prs)
-        out.append(f'<div class="repo {state}"><h4>{e(repo)} <span class="count">{len(prs)}</span></h4><ul>{items}</ul></div>')
-    return "".join(out)
+        items = "".join(f'<li><a href="https://github.com/{repo}/pull/{n}" target="_blank" rel="noopener">'
+                        f'<span class="mono">#{n}</span> {e(t)}</a></li>' for n, t in prs)
+        rows.append(f'<div class="row"><div class="mono key">{e(repo)}</div><ul class="plain">{items}</ul></div>')
+    return "".join(rows)
 
 def projects():
-    cats = []
+    out = []
     for cat in dict.fromkeys(c for c, *_ in PROJECTS):
-        cards = []
+        out.append(f'<h3 class="sub">{e(cat)}</h3>')
         for c, name, desc, stack, url in PROJECTS:
             if c != cat:
                 continue
-            head = (f'<a href="{url}" target="_blank" rel="noopener">{e(name)} ↗</a>' if url
-                    else f'{e(name)} <span class="private">private · code on request</span>')
-            cards.append(f'<div class="card"><h4>{head}</h4><p>{e(desc)}</p><p class="stack">{e(stack)}</p></div>')
-        cats.append(f'<h3 class="cat">{e(cat)}</h3><div class="grid">{"".join(cards)}</div>')
-    return "".join(cats)
+            title = a(name, url) if url else f'{e(name)} <span class="note">private, code on request</span>'
+            out.append(f'<div class="row"><div class="key name">{title}</div>'
+                       f'<div><p>{e(desc)}</p><p class="mono">{e(stack)}</p></div></div>')
+    return "".join(out)
 
 def experience():
     return "".join(
-        f'<div class="job"><div class="when">{e(d)}</div><div><h3>{e(role)} <span class="at">· {e(org)}</span></h3>'
-        f'<p class="where">{e(loc)}</p><ul>{"".join(f"<li>{e(b)}</li>" for b in bl)}</ul></div></div>'
+        f'<div class="row"><div class="mono key">{e(d)}</div><div><h3>{e(role)}, {e(org)}</h3>'
+        f'<p class="meta">{e(loc)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in bl)}</ul></div></div>'
         for d, role, org, loc, bl in EXPERIENCE)
 
 n_merged = sum(len(p) for _, p in MERGED)
@@ -253,13 +253,13 @@ assert n_merged == 30 and n_ms == 24, (n_merged, n_ms)
 tpl = Path(__file__).with_name("template.html").read_text()
 html = (tpl.replace("{{PRODUCTS}}", "".join(product(p) for p in PRODUCTS))
            .replace("{{CLIENT}}", "".join(product(p) for p in CLIENT))
-           .replace("{{MERGED}}", oss(MERGED, "merged"))
-           .replace("{{OPEN}}", oss(OPEN, "open"))
+           .replace("{{MERGED}}", oss(MERGED)).replace("{{OPEN}}", oss(OPEN))
            .replace("{{N_MERGED}}", str(n_merged)).replace("{{N_MS}}", str(n_ms)).replace("{{N_OPEN}}", str(n_open))
            .replace("{{PROJECTS}}", projects())
            .replace("{{EXPERIENCE}}", experience())
-           .replace("{{SKILLS}}", "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in SKILLS))
-           .replace("{{CERTS}}", "".join(f"<li>{e(c)}</li>" for c in CERTS)))
+           .replace("{{SKILLS}}", "".join(f'<div class="row"><div class="key">{e(k)}</div><p>{e(v)}</p></div>' for k, v in SKILLS))
+           .replace("{{CERTS}}", "".join(f"<li>{e(c)}</li>" for c in CERTS))
+           .replace("{{EMAIL}}", EMAIL))
 assert "{{" not in html
 Path(__file__).with_name("index.html").write_text(html)
 print(f"index.html written: {n_merged} merged ({n_ms} Microsoft), {n_open} open")
