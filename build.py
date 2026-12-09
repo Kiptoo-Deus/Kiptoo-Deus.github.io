@@ -36,6 +36,24 @@ PRODUCTS = [
          links=[("savannahdsp.com", "https://savannahdsp.com/mwangwi")]),
 ]
 
+# ---------------------------------------------------------------- commercial plug-ins for other companies
+CLIENT = [
+    dict(name="Vulture Limiter", tag="Terror Audio · Lead developer", img="img/vulture.jpg", fit=True,
+         text="A loudness plug-in that pushes up to +24 dB of gain into a tanh saturation stage with a hard "
+              "ceiling at 0 dBFS, so it limits and colours at the same time. Both controls are smoothed per sample "
+              "to avoid zipper noise. I also built its licence-key and trial system, a separate licence generator "
+              "app, and automated Windows and macOS builds.",
+         stack="C++ · JUCE · VST3 · Audio Unit · GitHub Actions",
+         links=[]),
+    dict(name="The Great British Spring", tag="Audiopunks · Released 2024", img=None,
+         text="A true-stereo spring reverb plug-in modelled on a pair of 1980s Accutronics spring tanks, "
+              "with pre-delay, reverb time and filters added on top of the original hardware. "
+              "Sold commercially in AU, VST3 and AAX for macOS and Windows, and endorsed by mix engineers "
+              "Tchad Blake and Chris Coady.",
+         stack="C++ · AU · VST3 · AAX · macOS · Windows",
+         links=[("Product page", "https://audiopunks.com/plugins/the-great-british-spring")]),
+]
+
 # ---------------------------------------------------------------- open source (from gh, 2026-12-09)
 MERGED = [
     ("microsoft/vcpkg", [
@@ -188,8 +206,13 @@ def links(ls):
     return "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in ls)
 
 def product(p):
+    if p.get("img"):
+        fit = ' class="fit"' if p.get("fit") else ""
+        pic = f'<img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy"{fit}>'
+    else:
+        pic = f'<div class="noimg"><span>{e(p["name"])}</span></div>'
     return f'''<article class="product">
-  <img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy">
+  {pic}
   <div class="body"><span class="tag">{e(p["tag"])}</span><h3>{e(p["name"])}</h3>
   <p>{e(p["text"])}</p><p class="stack">{e(p["stack"])}</p><div class="links">{links(p["links"])}</div></div>
 </article>'''
@@ -229,6 +252,7 @@ assert n_merged == 30 and n_ms == 24, (n_merged, n_ms)
 
 tpl = Path(__file__).with_name("template.html").read_text()
 html = (tpl.replace("{{PRODUCTS}}", "".join(product(p) for p in PRODUCTS))
+           .replace("{{CLIENT}}", "".join(product(p) for p in CLIENT))
            .replace("{{MERGED}}", oss(MERGED, "merged"))
            .replace("{{OPEN}}", oss(OPEN, "open"))
            .replace("{{N_MERGED}}", str(n_merged)).replace("{{N_MS}}", str(n_ms)).replace("{{N_OPEN}}", str(n_open))

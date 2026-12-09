@@ -49,6 +49,9 @@ section > .wrap > h2{font-size:42px;margin-bottom:8px}
 .product .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .product h3{font-size:30px;margin:6px 0 8px}
 .product p{margin:0 0 12px;color:#d8cebf}
+.product img.fit{object-fit:contain;background:#0d0c0b;aspect-ratio:16/9;padding:12px 0}
+.noimg{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(200,137,75,.22),transparent 60%),repeating-linear-gradient(90deg,transparent 0 22px,rgba(239,220,192,.05) 22px 24px),#18150f}
+.noimg span{font-family:"EB Garamond",serif;font-size:40px;color:var(--cream);text-align:center;padding:0 24px}
 .tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--bronze);font-weight:600}
 .stack{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted)!important}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
@@ -108,7 +111,7 @@ footer small{display:block;margin-top:48px;color:var(--muted)}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">Joel Kiptoo</a>
-  <ul><li><a href="#products">Products</a></li><li><a href="#open-source">Open source</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#products">Products</a></li><li><a href="#client">Client plug-ins</a></li><li><a href="#open-source">Open source</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header id="top"><div class="wrap">
@@ -124,7 +127,7 @@ footer small{display:block;margin-top:48px;color:var(--muted)}
   <div class="stats">
     <div class="stat"><b>30</b><span>pull requests merged upstream</span></div>
     <div class="stat"><b>24</b><span>of them in Microsoft repositories</span></div>
-    <div class="stat"><b>4</b><span>Savannah DSP plug-ins and apps</span></div>
+    <div class="stat"><b>6</b><span>commercial plug-ins and apps built</span></div>
     <div class="stat"><b>3 yrs</b><span>professional C++ since 2023</span></div>
   </div>
 </div></header>
@@ -148,6 +151,20 @@ footer small{display:block;margin-top:48px;color:var(--muted)}
   <img src="img/mwangwi.jpg" alt="Mwangwi" loading="lazy">
   <div class="body"><span class="tag">Coming soon</span><h3>Mwangwi</h3>
   <p>Mwangwi means echo in Swahili. A delay pedal with Time, Feedback, Mix and Tone, tap tempo and bypass footswitches. The plug-in UI is the 3D pedal itself, pre-rendered frame by frame so it looks exactly like the model.</p><p class="stack">C++ · VST3 · Audio Unit · VSTGUI · Blender</p><div class="links"><a class="btn" href="https://savannahdsp.com/mwangwi" target="_blank" rel="noopener">savannahdsp.com ↗</a></div></div>
+</article></div>
+</div></section>
+
+<section id="client"><div class="wrap">
+  <h2>Commercial plug-ins</h2>
+  <p class="sub">Plug-ins I built as a contract and freelance C++ developer for other audio companies, sold to producers and engineers.</p>
+  <div class="products"><article class="product">
+  <img src="img/vulture.jpg" alt="Vulture Limiter" loading="lazy" class="fit">
+  <div class="body"><span class="tag">Terror Audio · Lead developer</span><h3>Vulture Limiter</h3>
+  <p>A loudness plug-in that pushes up to +24 dB of gain into a tanh saturation stage with a hard ceiling at 0 dBFS, so it limits and colours at the same time. Both controls are smoothed per sample to avoid zipper noise. I also built its licence-key and trial system, a separate licence generator app, and automated Windows and macOS builds.</p><p class="stack">C++ · JUCE · VST3 · Audio Unit · GitHub Actions</p><div class="links"></div></div>
+</article><article class="product">
+  <div class="noimg"><span>The Great British Spring</span></div>
+  <div class="body"><span class="tag">Audiopunks · Released 2024</span><h3>The Great British Spring</h3>
+  <p>A true-stereo spring reverb plug-in modelled on a pair of 1980s Accutronics spring tanks, with pre-delay, reverb time and filters added on top of the original hardware. Sold commercially in AU, VST3 and AAX for macOS and Windows, and endorsed by mix engineers Tchad Blake and Chris Coady.</p><p class="stack">C++ · AU · VST3 · AAX · macOS · Windows</p><div class="links"><a class="btn" href="https://audiopunks.com/plugins/the-great-british-spring" target="_blank" rel="noopener">Product page ↗</a></div></div>
 </article></div>
 </div></section>
 
