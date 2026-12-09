@@ -207,13 +207,13 @@ EMAIL = "deusjoel150@gmail.com"
 def a(text, url):
     return f'<a href="{e(url)}" target="_blank" rel="noopener">{e(text)}</a>'
 
-def product(p):
+def product(p, cls="work"):
     pic = ""
     if p.get("img"):
-        cls = "shot fit" if p.get("fit") else "shot"
-        pic = f'<figure class="{cls}"><img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy"></figure>'
-    lk = " · ".join(a(t, u) for t, u in p["links"])
-    return f'''<article class="work">
+        fit = " fit" if p.get("fit") else ""
+        pic = f'<figure class="shot{fit}"><img src="{p["img"]}" alt="{e(p["name"])}" loading="lazy"></figure>'
+    lk = "".join(f'<a class="txt" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in p["links"])
+    return f'''<article class="{cls}">
   {pic}
   <div class="work-text"><p class="meta">{e(p["tag"])}</p><h3>{e(p["name"])}</h3>
   <p>{e(p["text"])}</p><p class="mono">{e(p["stack"])}</p>{f'<p class="lk">{lk}</p>' if lk else ""}</div>
@@ -230,14 +230,13 @@ def oss(groups):
 def projects():
     out = []
     for cat in dict.fromkeys(c for c, *_ in PROJECTS):
-        out.append(f'<h3 class="sub">{e(cat)}</h3>')
+        out.append(f'</div><h3 class="sub">{e(cat)}</h3><div class="projgrid">')
         for c, name, desc, stack, url in PROJECTS:
             if c != cat:
                 continue
             title = a(name, url) if url else f'{e(name)} <span class="note">private, code on request</span>'
-            out.append(f'<div class="row"><div class="key name">{title}</div>'
-                       f'<div><p>{e(desc)}</p><p class="mono">{e(stack)}</p></div></div>')
-    return "".join(out)
+            out.append(f'<div class="proj"><h4>{title}</h4><p>{e(desc)}</p><p class="mono">{e(stack)}</p></div>')
+    return ("".join(out) + "</div>")[6:]
 
 def experience():
     return "".join(
@@ -251,7 +250,8 @@ n_open = sum(len(p) for _, p in OPEN)
 assert n_merged == 30 and n_ms == 24, (n_merged, n_ms)
 
 tpl = Path(__file__).with_name("template.html").read_text()
-html = (tpl.replace("{{PRODUCTS}}", "".join(product(p) for p in PRODUCTS))
+html = (tpl.replace("{{FEATURED}}", product(PRODUCTS[0], "work featured"))
+           .replace("{{PRODUCTS}}", "".join(product(p) for p in PRODUCTS[1:]))
            .replace("{{CLIENT}}", "".join(product(p) for p in CLIENT))
            .replace("{{MERGED}}", oss(MERGED)).replace("{{OPEN}}", oss(OPEN))
            .replace("{{N_MERGED}}", str(n_merged)).replace("{{N_MS}}", str(n_ms)).replace("{{N_OPEN}}", str(n_open))

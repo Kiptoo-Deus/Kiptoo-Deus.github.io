@@ -7,189 +7,245 @@
 <meta name="description" content="Joel Kiptoo, C++ and audio software engineer in Nairobi. Founder of Savannah DSP. Upstream contributor to Microsoft and Canonical open source.">
 <meta property="og:title" content="Joel Kiptoo · C++ & Audio Software Engineer">
 <meta property="og:description" content="Audio plug-ins, real-time DSP and upstream open source in C and C++.">
-<meta property="og:image" content="img/patchbay-hero.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111'/><text x='32' y='42' font-family='Helvetica' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'>JK</text></svg>">
+<meta property="og:image" content="img/joel.jpg">
+<link rel="icon" href="img/joel.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f5f3ee;--ink:#151515;--muted:#6a675f;--rule:#d8d4ca;--link:#1f3fbf}
+:root{--bg:#0a0a0b;--s1:#131315;--s2:#1b1b1e;--line:#26262b;--text:#f3f3f1;--body:#c6c6c9;--muted:#86868c}
 *{box-sizing:border-box}
-body{margin:0;overflow-wrap:break-word;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",Helvetica,Arial,sans-serif}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--link);text-decoration-color:var(--link)}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
-p{margin:0 0 10px}
-.mono,.meta,.key.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-size:13px}
-.mono{color:var(--muted)}
-.meta{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-bottom:6px}
-.page{max-width:1060px;margin:0 auto;padding:0 32px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--text)}
+h1,h2,h3,h4{color:var(--text);margin:0;font-weight:600;letter-spacing:-.02em}
+p{margin:0 0 12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.mono{font-family:"JetBrains Mono",Menlo,monospace;font-size:12.5px;color:var(--muted)}
+.meta{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 
-.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--ink)}
-.top b{font-weight:600}
-.top nav a{margin-left:20px;text-decoration:none;font-size:14px;color:var(--muted)}
-.top nav a:hover{color:var(--ink)}
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.9);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.bar .name{color:var(--text);font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.bar nav{display:flex;align-items:center;gap:26px}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.bar nav a:hover{color:var(--text)}
+.button{display:inline-block;background:var(--text);color:#0a0a0b!important;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px}
+.button:hover{background:#fff}
+.button.ghost{background:transparent;color:var(--text)!important;box-shadow:inset 0 0 0 1px #3a3a40}
+.button.ghost:hover{box-shadow:inset 0 0 0 1px var(--text)}
+.bar .button{padding:8px 16px;font-size:13px}
 
-.intro{padding:80px 0 64px;border-bottom:1px solid var(--rule)}
-.intro h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.025em;max-width:880px}
-.intro .lede{font-size:20px;line-height:1.5;max-width:700px;margin:28px 0 0;color:#2b2a27}
-.facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:36px;font-family:"IBM Plex Mono",monospace;font-size:14px}
-.facts span b{font-weight:500}
-.contactline{margin-top:28px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}
+/* hero */
+.hero{padding:88px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.045em;margin:14px 0 26px}
+.hero .lede{font-size:20px;line-height:1.55;color:var(--body);max-width:600px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.portrait{margin:0;border-radius:24px;overflow:hidden;background:#050505;aspect-ratio:1/1}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figures div{padding:28px 0 26px}
+.figures div + div{padding-left:28px;border-left:1px solid var(--line)}
+.figures b{display:block;color:var(--text);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.figures span{font-size:14px;color:var(--muted)}
 
-section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:64px 0;border-bottom:1px solid var(--rule)}
-section > h2{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:4px}
-section > h2 span{display:block;color:var(--ink)}
-.lead{font-size:18px;max-width:680px;margin-bottom:36px;color:#2b2a27}
+/* sections */
+section{padding:112px 0 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em}
+.head p{max-width:460px;margin:0;color:var(--muted)}
 
-.work{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--rule)}
-.work:first-of-type{border-top:0;padding-top:0}
-.work h3{font-size:26px;margin-bottom:10px}
-.shot{margin:0;background:#e9e6de;align-self:start}
-.shot img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.shot.fit{background:#111}
-.shot.fit img{object-fit:contain}
-.lk{margin-top:12px;font-size:15px}
+/* products */
+.work .shot{margin:0;border-radius:16px;overflow:hidden;background:var(--s1)}
+.work .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.work .shot.fit{background:#000}
+.work .shot.fit img{object-fit:contain}
+.work-text{padding:24px 4px 0}
+.work h3{font-size:28px;margin-bottom:10px}
+.work p{max-width:640px}
+.featured{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;margin-bottom:64px}
+.featured .work-text{padding:0}
+.featured h3{font-size:44px;letter-spacing:-.035em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+.lk{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
+a.txt{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #4a4a50;padding-bottom:2px}
+a.txt:hover{border-color:var(--text)}
 
-.row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:14px 0;border-top:1px solid var(--rule)}
-.key{font-weight:500}
-.key.mono{font-weight:400;color:var(--ink);padding-top:2px}
-.name{font-weight:600}
-.note{display:block;font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-.row p:last-child{margin-bottom:0}
-.row h3{font-size:18px}
-.row ul{margin:6px 0 0;padding-left:18px}
-.row ul li{margin-bottom:4px}
+/* open source */
+.oss{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+h3.sub{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.projects h3.sub{margin:48px 0 16px}
+.projects h3.sub:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.key{color:var(--text);font-weight:500}
+.key.mono{font-size:12.5px;color:var(--text);padding-top:3px}
+.oss .row{grid-template-columns:minmax(0,1fr);gap:6px}
 ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{padding:2px 0}
-ul.plain a{text-decoration:none}
-ul.plain a:hover{text-decoration:underline}
-ul.plain .mono{display:inline-block;min-width:62px}
-h3.sub{font-size:13px;font-family:"IBM Plex Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin:40px 0 8px}
-h3.sub:first-child{margin-top:0}
-.certs{columns:2;column-gap:32px;margin:0;padding:0;list-style:none}
-.certs li{padding:8px 0;border-top:1px solid var(--rule);break-inside:avoid}
+ul.plain li{padding:3px 0;font-size:14.5px}
+ul.plain a{color:var(--body);text-decoration:none}
+ul.plain a:hover{color:var(--text)}
+ul.plain .mono{display:inline-block;min-width:58px}
 
-.contact .big{font-size:clamp(24px,3.4vw,36px);font-weight:600;letter-spacing:-.015em}
-.contact p{margin-bottom:14px}
-footer{padding:28px 0 48px;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+/* projects */
+.projgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{background:var(--s1);border-radius:14px;padding:22px 22px 18px}
+.proj h4{font-size:17px;margin-bottom:8px}
+.proj h4 a{text-decoration:none}
+.proj h4 a:hover{text-decoration:underline}
+.proj p{font-size:14.5px}
+.proj p:last-child{margin:0}
+.note{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
 
-@media(max-width:860px){
-  .page{padding:0 20px}
-  .top nav{display:none}
-  section{grid-template-columns:minmax(0,1fr);gap:20px;padding:48px 0}
-  .work{grid-template-columns:minmax(0,1fr);gap:18px}
-  .row{grid-template-columns:minmax(0,1fr);gap:4px}
-  .certs{columns:1}
-  .contact .big{font-size:22px}
-  .intro{padding:56px 0 48px}
+/* experience */
+.exp .row{grid-template-columns:220px minmax(0,1fr);padding:26px 0}
+.exp h3{font-size:21px;margin-bottom:2px}
+.exp .meta{margin:0 0 8px;letter-spacing:.06em}
+.exp ul{margin:0;padding-left:18px}
+.exp li{margin-bottom:5px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1.25fr 1fr;gap:64px}
+.skills .row{grid-template-columns:150px minmax(0,1fr)}
+.skills .row p{margin:0}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{padding:12px 0;border-top:1px solid var(--line);color:var(--text)}
+
+/* contact */
+.contact{padding:120px 0 72px;text-align:center}
+.contact h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;margin-bottom:14px}
+.contact p{color:var(--muted)}
+.contact .mail{display:inline-block;margin:18px 0 30px;font-size:clamp(22px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid #3a3a40}
+.contact .mail:hover{border-color:var(--text)}
+.contact .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
+
+@media(max-width:960px){
+  .bar nav a:not(.button){display:none}
+  .hero .wrap,.featured,.oss,.skills{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:48px 0 64px}
+  .portrait{max-width:340px;order:-1}
+  .grid3,.projgrid{grid-template-columns:1fr 1fr}
+  .figures{grid-template-columns:1fr 1fr}
+  .figures div:nth-child(3){padding-left:0;border-left:0}
+  .figures div:nth-child(n+3){border-top:1px solid var(--line)}
+  .head{display:block}.head p{margin-top:14px}
+  .featured h3{font-size:34px}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  .grid3,.grid2,.projgrid{grid-template-columns:minmax(0,1fr)}
+  .row,.exp .row,.skills .row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .figures b{font-size:32px}
+  .figures div + div{padding-left:18px}
+  section{padding-top:80px}
 }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="bar"><div class="wrap">
+  <a class="name" href="#top">Joel Kiptoo</a>
+  <nav><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="button" href="mailto:deusjoel150@gmail.com">Email me</a></nav>
+</div></div>
 
-<div class="top">
-  <b>Joel Kiptoo</b>
-  <nav><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-</div>
-
-<div class="intro">
-  <h1>C++ and audio software engineer in Nairobi.</h1>
-  <p class="lede">I write real-time DSP, audio plug-ins and native apps. I founded Savannah DSP, an audio plug-in company, and I fix bugs upstream in Microsoft and Canonical open source projects.</p>
-  <div class="facts">
-    <span><b>30</b> pull requests merged upstream</span>
-    <span><b>24</b> at Microsoft</span>
-    <span><b>6</b> plug-ins and apps shipped or in launch</span>
-    <span>Working in C++ since <b>2023</b></span>
-  </div>
-  <p class="contactline"><a href="mailto:deusjoel150@gmail.com">deusjoel150@gmail.com</a><a href="https://github.com/Kiptoo-Deus" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/joel-kiptoo" target="_blank" rel="noopener">LinkedIn</a><a href="https://savannahdsp.com" target="_blank" rel="noopener">savannahdsp.com</a></p>
-</div>
-
-<section id="work">
-  <h2><span>01</span>Savannah DSP</h2>
+<div class="hero" id="top"><div class="wrap">
   <div>
-    <p class="lead">My company, founded June 2026. I write the plug-ins, their DSP and their interfaces. The interfaces are rendered from Blender models that I build and script myself.</p>
-    <article class="work">
+    <p class="meta">C++ & audio software engineer · Nairobi, Kenya</p>
+    <h1>Joel Kiptoo</h1>
+    <p class="lede">I build real-time audio software: DSP, plug-ins and native apps in C++. I founded Savannah DSP, an audio plug-in company, and I fix bugs upstream in Microsoft and Canonical open source.</p>
+    <div class="actions">
+      <a class="button" href="mailto:deusjoel150@gmail.com">deusjoel150@gmail.com</a>
+      <a class="button ghost" href="https://github.com/Kiptoo-Deus" target="_blank" rel="noopener">GitHub</a>
+      <a class="button ghost" href="https://www.linkedin.com/in/joel-kiptoo" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <figure class="portrait"><img src="img/joel.jpg" alt="Joel Kiptoo"></figure>
+</div></div>
+
+<div class="wrap"><div class="figures">
+  <div><b>30</b><span>pull requests merged upstream</span></div>
+  <div><b>24</b><span>merged at Microsoft</span></div>
+  <div><b>6</b><span>plug-ins and apps built</span></div>
+  <div><b>2023</b><span>writing C++ professionally since</span></div>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Savannah DSP</h2><p>My audio plug-in company, founded in June 2026. I write the plug-ins, their DSP and their interfaces, which are rendered from Blender models I build myself.</p></div>
+  <article class="work featured">
   <figure class="shot"><img src="img/spatialeq.jpg" alt="SpatialEQ" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Released · Free · Open source</p><h3>SpatialEQ</h3>
-  <p>System-wide parametric EQ and spatial audio with an interactive 3D interface. Runs as a standalone app on macOS, Windows and Android, and as a VST3/AU plug-in. One branded installer per platform covers the app and every plug-in format.</p><p class="mono">C++ · Core Audio · WASAPI · Svelte UI in WebView · Swift · Kotlin</p><p class="lk"><a href="https://github.com/Kiptoo-Deus/SpatialEQ/releases/tag/v1.2.0" target="_blank" rel="noopener">Download v1.2.0</a> · <a href="https://github.com/Kiptoo-Deus/SpatialEQ" target="_blank" rel="noopener">Source</a> · <a href="https://www.youtube.com/watch?v=I3ssPUJ-lQU" target="_blank" rel="noopener">Review by The Audio Steward</a></p></div>
-</article><article class="work">
+  <p>System-wide parametric EQ and spatial audio with an interactive 3D interface. Runs as a standalone app on macOS, Windows and Android, and as a VST3/AU plug-in. One branded installer per platform covers the app and every plug-in format.</p><p class="mono">C++ · Core Audio · WASAPI · Svelte UI in WebView · Swift · Kotlin</p><p class="lk"><a class="txt" href="https://github.com/Kiptoo-Deus/SpatialEQ/releases/tag/v1.2.0" target="_blank" rel="noopener">Download v1.2.0</a><a class="txt" href="https://github.com/Kiptoo-Deus/SpatialEQ" target="_blank" rel="noopener">Source</a><a class="txt" href="https://www.youtube.com/watch?v=I3ssPUJ-lQU" target="_blank" rel="noopener">Review by The Audio Steward</a></p></div>
+</article>
+  <div class="grid3"><article class="work">
   <figure class="shot"><img src="img/patchbay-hero.jpg" alt="Patch Bay Router" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Open source · MIT</p><h3>Patch Bay Router</h3>
-  <p>Six effect modules (filter, saturator, delay, pitch, gate, reverb) in a wooden rack, wired with patch cables you drag in the UI. Cables are routed with lock-free union-find nets; any backward cable becomes a DC-blocked, limited feedback path. The UI is rendered from a Blender model I built.</p><p class="mono">C++ · VST3 SDK · VSTGUI · Audio Unit · Blender/Python</p><p class="lk"><a href="https://github.com/Kiptoo-Deus/patch-bay-router" target="_blank" rel="noopener">Source</a></p></div>
+  <p>Six effect modules (filter, saturator, delay, pitch, gate, reverb) in a wooden rack, wired with patch cables you drag in the UI. Cables are routed with lock-free union-find nets; any backward cable becomes a DC-blocked, limited feedback path. The UI is rendered from a Blender model I built.</p><p class="mono">C++ · VST3 SDK · VSTGUI · Audio Unit · Blender/Python</p><p class="lk"><a class="txt" href="https://github.com/Kiptoo-Deus/patch-bay-router" target="_blank" rel="noopener">Source</a></p></div>
 </article><article class="work">
   <figure class="shot"><img src="img/mawimbi.jpg" alt="Mawimbi" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Coming soon</p><h3>Mawimbi</h3>
-  <p>A vintage radio as an effect: tune the dial between stations and the signal drifts, fades, whistles and breaks up, with AM, SW and FM modes and 40 presets. Universal macOS installer, Moonbase licensing with trials.</p><p class="mono">C++ · VST3 · Audio Unit · VSTGUI · moonbase-cpp · Blender</p><p class="lk"><a href="https://savannahdsp.com/mawimbi" target="_blank" rel="noopener">savannahdsp.com</a></p></div>
+  <p>A vintage radio as an effect: tune the dial between stations and the signal drifts, fades, whistles and breaks up, with AM, SW and FM modes and 40 presets. Universal macOS installer, Moonbase licensing with trials.</p><p class="mono">C++ · VST3 · Audio Unit · VSTGUI · moonbase-cpp · Blender</p><p class="lk"><a class="txt" href="https://savannahdsp.com/mawimbi" target="_blank" rel="noopener">savannahdsp.com</a></p></div>
 </article><article class="work">
   <figure class="shot"><img src="img/mwangwi.jpg" alt="Mwangwi" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Coming soon</p><h3>Mwangwi</h3>
-  <p>Mwangwi means echo in Swahili. A delay pedal with Time, Feedback, Mix and Tone, tap tempo and bypass footswitches. The plug-in UI is the 3D pedal itself, pre-rendered frame by frame so it looks exactly like the model.</p><p class="mono">C++ · VST3 · Audio Unit · VSTGUI · Blender</p><p class="lk"><a href="https://savannahdsp.com/mwangwi" target="_blank" rel="noopener">savannahdsp.com</a></p></div>
-</article>
-  </div>
-</section>
+  <p>Mwangwi means echo in Swahili. A delay pedal with Time, Feedback, Mix and Tone, tap tempo and bypass footswitches. The plug-in UI is the 3D pedal itself, pre-rendered frame by frame so it looks exactly like the model.</p><p class="mono">C++ · VST3 · Audio Unit · VSTGUI · Blender</p><p class="lk"><a class="txt" href="https://savannahdsp.com/mwangwi" target="_blank" rel="noopener">savannahdsp.com</a></p></div>
+</article></div>
+</div></section>
 
-<section id="client">
-  <h2><span>02</span>Commercial plug-ins</h2>
-  <div>
-    <p class="lead">Plug-ins I built as a contract and freelance developer for other audio companies.</p>
-    <article class="work">
+<section id="client"><div class="wrap">
+  <div class="head"><h2>Commercial plug-ins</h2><p>Built as a contract and freelance developer for other audio companies.</p></div>
+  <div class="grid2"><article class="work">
   <figure class="shot fit"><img src="img/vulture.jpg" alt="Vulture Limiter" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Terror Audio · Lead developer</p><h3>Vulture Limiter</h3>
-  <p>A loudness plug-in that pushes up to +24 dB of gain into a tanh saturation stage with a hard ceiling at 0 dBFS, so it limits and colours at the same time. Both controls are smoothed per sample to avoid zipper noise. I also built its licence-key and trial system, a separate licence generator app, and automated Windows and macOS builds.</p><p class="mono">C++ · JUCE · VST3 · Audio Unit · GitHub Actions</p><p class="lk"><a href="https://www.terroraudio.com/" target="_blank" rel="noopener">Terror Audio</a></p></div>
+  <p>A loudness plug-in that pushes up to +24 dB of gain into a tanh saturation stage with a hard ceiling at 0 dBFS, so it limits and colours at the same time. Both controls are smoothed per sample to avoid zipper noise. I also built its licence-key and trial system, a separate licence generator app, and automated Windows and macOS builds.</p><p class="mono">C++ · JUCE · VST3 · Audio Unit · GitHub Actions</p><p class="lk"><a class="txt" href="https://www.terroraudio.com/" target="_blank" rel="noopener">Terror Audio</a></p></div>
 </article><article class="work">
   <figure class="shot"><img src="img/gbs.jpg" alt="The Great British Spring" loading="lazy"></figure>
   <div class="work-text"><p class="meta">Audiopunks · Released 2024</p><h3>The Great British Spring</h3>
-  <p>A true-stereo spring reverb plug-in modelled on a pair of 1980s Accutronics spring tanks, with pre-delay, reverb time and filters added on top of the original hardware. Sold commercially in AU, VST3 and AAX for macOS and Windows, and endorsed by mix engineers Tchad Blake and Chris Coady.</p><p class="mono">C++ · AU · VST3 · AAX · macOS · Windows</p><p class="lk"><a href="https://audiopunks.com/plugins/the-great-british-spring" target="_blank" rel="noopener">Product page</a></p></div>
-</article>
+  <p>A true-stereo spring reverb plug-in modelled on a pair of 1980s Accutronics spring tanks, with pre-delay, reverb time and filters added on top of the original hardware. Sold commercially in AU, VST3 and AAX for macOS and Windows, and endorsed by mix engineers Tchad Blake and Chris Coady.</p><p class="mono">C++ · AU · VST3 · AAX · macOS · Windows</p><p class="lk"><a class="txt" href="https://audiopunks.com/plugins/the-great-british-spring" target="_blank" rel="noopener">Product page</a></p></div>
+</article></div>
+</div></section>
+
+<section id="open-source"><div class="wrap">
+  <div class="head"><h2>Open source</h2><p>Build breaks, cross-platform gaps and correctness bugs in widely used C and C++ projects. 30 merged, 18 in review.</p></div>
+  <div class="oss">
+    <div><h3 class="sub">Merged</h3><div class="row"><div class="mono key">microsoft/vcpkg</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg/pull/53998" target="_blank" rel="noopener"><span class="mono">#53998</span> [libnatpmp] Add new port</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54083" target="_blank" rel="noopener"><span class="mono">#54083</span> [cimg] Fix SHA512 of source archive</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54127" target="_blank" rel="noopener"><span class="mono">#54127</span> [vcpkg-make] Use an iOS host triplet to enable cross builds</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54158" target="_blank" rel="noopener"><span class="mono">#54158</span> [simdutf] Update to 9.2.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54159" target="_blank" rel="noopener"><span class="mono">#54159</span> [tesseract] Update to 5.5.3</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54179" target="_blank" rel="noopener"><span class="mono">#54179</span> [poco] Update to 1.15.4</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54199" target="_blank" rel="noopener"><span class="mono">#54199</span> [openssl] Update to 3.6.5</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54304" target="_blank" rel="noopener"><span class="mono">#54304</span> [spout2] Note that SpoutDX requires the dx feature</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54313" target="_blank" rel="noopener"><span class="mono">#54313</span> [openjph] Work around MSVC x86 internal compiler error</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54347" target="_blank" rel="noopener"><span class="mono">#54347</span> [vst3sdk] Update to 3.8.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54355" target="_blank" rel="noopener"><span class="mono">#54355</span> [intelrdfpmathlib] Update to 20U5</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54375" target="_blank" rel="noopener"><span class="mono">#54375</span> [openblas] Update to 0.3.34</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54415" target="_blank" rel="noopener"><span class="mono">#54415</span> [scintilla] Update to 5.6.7</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54419" target="_blank" rel="noopener"><span class="mono">#54419</span> [libid3tag] Update to 0.16.4</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54740" target="_blank" rel="noopener"><span class="mono">#54740</span> [kcoreaddons] Fix debug QML plugin objects path on static triplets</a></li></ul></div><div class="row"><div class="mono key">microsoft/vcpkg-tool</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg-tool/pull/2153" target="_blank" rel="noopener"><span class="mono">#2153</span> x-add-version --overwrite-version: update the version scheme</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectX-Headers</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectX-Headers/pull/279" target="_blank" rel="noopener"><span class="mono">#279</span> D3DX12GetCopyableFootprints: reject subresource index equal to the count</a></li><li><a href="https://github.com/microsoft/DirectX-Headers/pull/280" target="_blank" rel="noopener"><span class="mono">#280</span> d3d12: declare D3D12_RT_FORMAT_ARRAY with a typedef</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXMath</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXMath/pull/347" target="_blank" rel="noopener"><span class="mono">#347</span> Fix GCC -Wpedantic and -Wunused-but-set-variable warnings</a></li><li><a href="https://github.com/microsoft/DirectXMath/pull/348" target="_blank" rel="noopener"><span class="mono">#348</span> Fix SHMath CMake build on non-Windows platforms</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXMesh</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXMesh/pull/324" target="_blank" rel="noopener"><span class="mono">#324</span> WaveFrontReader: handle MTL xyz and spectral colors and &#x27;d -halo&#x27;</a></li><li><a href="https://github.com/microsoft/DirectXMesh/pull/329" target="_blank" rel="noopener"><span class="mono">#329</span> WaveFrontReader: read per-vertex colors from &#x27;v x y z r g b&#x27;</a></li></ul></div><div class="row"><div class="mono key">microsoft/SEAL</div><ul class="plain"><li><a href="https://github.com/microsoft/SEAL/pull/763" target="_blank" rel="noopener"><span class="mono">#763</span> Accept Microsoft GSL 5 when using an installed GSL</a></li></ul></div><div class="row"><div class="mono key">microsoft/ebpf-for-windows</div><ul class="plain"><li><a href="https://github.com/microsoft/ebpf-for-windows/pull/5609" target="_blank" rel="noopener"><span class="mono">#5609</span> Fix off-by-one in ebpf_result_to_ntstatus bounds check</a></li></ul></div><div class="row"><div class="mono key">canonical/multipass</div><ul class="plain"><li><a href="https://github.com/canonical/multipass/pull/5354" target="_blank" rel="noopener"><span class="mono">#5354</span> [daemon] Use the C locale for runtime info probes</a></li><li><a href="https://github.com/canonical/multipass/pull/5355" target="_blank" rel="noopener"><span class="mono">#5355</span> [cli] Reject zone indices too large for an int</a></li></ul></div><div class="row"><div class="mono key">canonical/mir</div><ul class="plain"><li><a href="https://github.com/canonical/mir/pull/5345" target="_blank" rel="noopener"><span class="mono">#5345</span> Use Rectangle::centre() for rectangle midpoints</a></li><li><a href="https://github.com/canonical/mir/pull/5346" target="_blank" rel="noopener"><span class="mono">#5346</span> Add a std::formatter for std::exception</a></li></ul></div><div class="row"><div class="mono key">kfrlib/kfr</div><ul class="plain"><li><a href="https://github.com/kfrlib/kfr/pull/279" target="_blank" rel="noopener"><span class="mono">#279</span> Fix countr_zero for 64-bit values on 32-bit MSVC targets</a></li></ul></div><div class="row"><div class="mono key">aous72/OpenJPH</div><ul class="plain"><li><a href="https://github.com/aous72/OpenJPH/pull/395" target="_blank" rel="noopener"><span class="mono">#395</span> Work around MSVC x86 internal compiler error in the AVX2 encoder</a></li></ul></div></div>
+    <div><h3 class="sub">In review</h3><div class="row"><div class="mono key">microsoft/msquic</div><ul class="plain"><li><a href="https://github.com/microsoft/msquic/pull/6332" target="_blank" rel="noopener"><span class="mono">#6332</span> Avoid dual-mode ephemeral ports already used by IPv4 sockets on macOS</a></li><li><a href="https://github.com/microsoft/msquic/pull/6340" target="_blank" rel="noopener"><span class="mono">#6340</span> Stop requested max ACK delay from growing on each ACK_FREQUENCY exchange</a></li><li><a href="https://github.com/microsoft/msquic/pull/6417" target="_blank" rel="noopener"><span class="mono">#6417</span> Reset connection flow control accounting when 0-RTT is rejected</a></li><li><a href="https://github.com/microsoft/msquic/pull/6421" target="_blank" rel="noopener"><span class="mono">#6421</span> Close kqueue sockets before CxPlatSocketDelete returns</a></li><li><a href="https://github.com/microsoft/msquic/pull/6488" target="_blank" rel="noopener"><span class="mono">#6488</span> Free the retired chunk in QuicRecvBufferResetRead</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXShaderCompiler</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8980" target="_blank" rel="noopener"><span class="mono">#8980</span> Fix constant folding of frac for negative values</a></li><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8988" target="_blank" rel="noopener"><span class="mono">#8988</span> Convert matrix out/inout arguments with a matrix cast</a></li><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8989" target="_blank" rel="noopener"><span class="mono">#8989</span> Make conditional operators on objects rvalues</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXTex</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXTex/pull/746" target="_blank" rel="noopener"><span class="mono">#746</span> Implement FlipRotate without WIC for non-Windows platforms</a></li></ul></div><div class="row"><div class="mono key">microsoft/onnxruntime</div><ul class="plain"><li><a href="https://github.com/microsoft/onnxruntime/pull/33302" target="_blank" rel="noopener"><span class="mono">#33302</span> Accept an installed Microsoft.GSL 5</a></li></ul></div><div class="row"><div class="mono key">microsoft/vcpkg</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg/pull/54133" target="_blank" rel="noopener"><span class="mono">#54133</span> [libkml] Fix C++20 builds against intrusive_ptr of incomplete types</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54157" target="_blank" rel="noopener"><span class="mono">#54157</span> [kfr] Update to 7.1.0</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54200" target="_blank" rel="noopener"><span class="mono">#54200</span> [raylib] Export link dependencies of the static library</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54418" target="_blank" rel="noopener"><span class="mono">#54418</span> [ms-gsl] Update to 5.0.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54129" target="_blank" rel="noopener"><span class="mono">#54129</span> [liblemon] Update to 2020-07-29</a></li></ul></div><div class="row"><div class="mono key">ARM-software/CMSIS-DSP</div><ul class="plain"><li><a href="https://github.com/ARM-software/CMSIS-DSP/pull/353" target="_blank" rel="noopener"><span class="mono">#353</span> Add arm_cmplx_mult_real_f64</a></li></ul></div><div class="row"><div class="mono key">OpenMathLib/OpenBLAS</div><ul class="plain"><li><a href="https://github.com/OpenMathLib/OpenBLAS/pull/6114" target="_blank" rel="noopener"><span class="mono">#6114</span> Fix ARMV9SME kernel selection in CMake cross builds</a></li></ul></div><div class="row"><div class="mono key">libkml/libkml</div><ul class="plain"><li><a href="https://github.com/libkml/libkml/pull/284" target="_blank" rel="noopener"><span class="mono">#284</span> Fix C++20 builds: declare intrusive_ptr hooks next to the smart pointers</a></li></ul></div></div>
   </div>
-</section>
+</div></section>
 
-<section id="open-source">
-  <h2><span>03</span>Open source</h2>
-  <div>
-    <p class="lead">Build breaks, cross-platform gaps and correctness bugs in widely used C and C++ projects, each reproduced before fixing. 30 merged, 18 in review.</p>
-    <h3 class="sub">Merged</h3>
-    <div class="row"><div class="mono key">microsoft/vcpkg</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg/pull/53998" target="_blank" rel="noopener"><span class="mono">#53998</span> [libnatpmp] Add new port</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54083" target="_blank" rel="noopener"><span class="mono">#54083</span> [cimg] Fix SHA512 of source archive</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54127" target="_blank" rel="noopener"><span class="mono">#54127</span> [vcpkg-make] Use an iOS host triplet to enable cross builds</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54158" target="_blank" rel="noopener"><span class="mono">#54158</span> [simdutf] Update to 9.2.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54159" target="_blank" rel="noopener"><span class="mono">#54159</span> [tesseract] Update to 5.5.3</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54179" target="_blank" rel="noopener"><span class="mono">#54179</span> [poco] Update to 1.15.4</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54199" target="_blank" rel="noopener"><span class="mono">#54199</span> [openssl] Update to 3.6.5</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54304" target="_blank" rel="noopener"><span class="mono">#54304</span> [spout2] Note that SpoutDX requires the dx feature</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54313" target="_blank" rel="noopener"><span class="mono">#54313</span> [openjph] Work around MSVC x86 internal compiler error</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54347" target="_blank" rel="noopener"><span class="mono">#54347</span> [vst3sdk] Update to 3.8.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54355" target="_blank" rel="noopener"><span class="mono">#54355</span> [intelrdfpmathlib] Update to 20U5</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54375" target="_blank" rel="noopener"><span class="mono">#54375</span> [openblas] Update to 0.3.34</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54415" target="_blank" rel="noopener"><span class="mono">#54415</span> [scintilla] Update to 5.6.7</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54419" target="_blank" rel="noopener"><span class="mono">#54419</span> [libid3tag] Update to 0.16.4</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54740" target="_blank" rel="noopener"><span class="mono">#54740</span> [kcoreaddons] Fix debug QML plugin objects path on static triplets</a></li></ul></div><div class="row"><div class="mono key">microsoft/vcpkg-tool</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg-tool/pull/2153" target="_blank" rel="noopener"><span class="mono">#2153</span> x-add-version --overwrite-version: update the version scheme</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectX-Headers</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectX-Headers/pull/279" target="_blank" rel="noopener"><span class="mono">#279</span> D3DX12GetCopyableFootprints: reject subresource index equal to the count</a></li><li><a href="https://github.com/microsoft/DirectX-Headers/pull/280" target="_blank" rel="noopener"><span class="mono">#280</span> d3d12: declare D3D12_RT_FORMAT_ARRAY with a typedef</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXMath</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXMath/pull/347" target="_blank" rel="noopener"><span class="mono">#347</span> Fix GCC -Wpedantic and -Wunused-but-set-variable warnings</a></li><li><a href="https://github.com/microsoft/DirectXMath/pull/348" target="_blank" rel="noopener"><span class="mono">#348</span> Fix SHMath CMake build on non-Windows platforms</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXMesh</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXMesh/pull/324" target="_blank" rel="noopener"><span class="mono">#324</span> WaveFrontReader: handle MTL xyz and spectral colors and &#x27;d -halo&#x27;</a></li><li><a href="https://github.com/microsoft/DirectXMesh/pull/329" target="_blank" rel="noopener"><span class="mono">#329</span> WaveFrontReader: read per-vertex colors from &#x27;v x y z r g b&#x27;</a></li></ul></div><div class="row"><div class="mono key">microsoft/SEAL</div><ul class="plain"><li><a href="https://github.com/microsoft/SEAL/pull/763" target="_blank" rel="noopener"><span class="mono">#763</span> Accept Microsoft GSL 5 when using an installed GSL</a></li></ul></div><div class="row"><div class="mono key">microsoft/ebpf-for-windows</div><ul class="plain"><li><a href="https://github.com/microsoft/ebpf-for-windows/pull/5609" target="_blank" rel="noopener"><span class="mono">#5609</span> Fix off-by-one in ebpf_result_to_ntstatus bounds check</a></li></ul></div><div class="row"><div class="mono key">canonical/multipass</div><ul class="plain"><li><a href="https://github.com/canonical/multipass/pull/5354" target="_blank" rel="noopener"><span class="mono">#5354</span> [daemon] Use the C locale for runtime info probes</a></li><li><a href="https://github.com/canonical/multipass/pull/5355" target="_blank" rel="noopener"><span class="mono">#5355</span> [cli] Reject zone indices too large for an int</a></li></ul></div><div class="row"><div class="mono key">canonical/mir</div><ul class="plain"><li><a href="https://github.com/canonical/mir/pull/5345" target="_blank" rel="noopener"><span class="mono">#5345</span> Use Rectangle::centre() for rectangle midpoints</a></li><li><a href="https://github.com/canonical/mir/pull/5346" target="_blank" rel="noopener"><span class="mono">#5346</span> Add a std::formatter for std::exception</a></li></ul></div><div class="row"><div class="mono key">kfrlib/kfr</div><ul class="plain"><li><a href="https://github.com/kfrlib/kfr/pull/279" target="_blank" rel="noopener"><span class="mono">#279</span> Fix countr_zero for 64-bit values on 32-bit MSVC targets</a></li></ul></div><div class="row"><div class="mono key">aous72/OpenJPH</div><ul class="plain"><li><a href="https://github.com/aous72/OpenJPH/pull/395" target="_blank" rel="noopener"><span class="mono">#395</span> Work around MSVC x86 internal compiler error in the AVX2 encoder</a></li></ul></div>
-    <h3 class="sub">In review</h3>
-    <div class="row"><div class="mono key">microsoft/msquic</div><ul class="plain"><li><a href="https://github.com/microsoft/msquic/pull/6332" target="_blank" rel="noopener"><span class="mono">#6332</span> Avoid dual-mode ephemeral ports already used by IPv4 sockets on macOS</a></li><li><a href="https://github.com/microsoft/msquic/pull/6340" target="_blank" rel="noopener"><span class="mono">#6340</span> Stop requested max ACK delay from growing on each ACK_FREQUENCY exchange</a></li><li><a href="https://github.com/microsoft/msquic/pull/6417" target="_blank" rel="noopener"><span class="mono">#6417</span> Reset connection flow control accounting when 0-RTT is rejected</a></li><li><a href="https://github.com/microsoft/msquic/pull/6421" target="_blank" rel="noopener"><span class="mono">#6421</span> Close kqueue sockets before CxPlatSocketDelete returns</a></li><li><a href="https://github.com/microsoft/msquic/pull/6488" target="_blank" rel="noopener"><span class="mono">#6488</span> Free the retired chunk in QuicRecvBufferResetRead</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXShaderCompiler</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8980" target="_blank" rel="noopener"><span class="mono">#8980</span> Fix constant folding of frac for negative values</a></li><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8988" target="_blank" rel="noopener"><span class="mono">#8988</span> Convert matrix out/inout arguments with a matrix cast</a></li><li><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8989" target="_blank" rel="noopener"><span class="mono">#8989</span> Make conditional operators on objects rvalues</a></li></ul></div><div class="row"><div class="mono key">microsoft/DirectXTex</div><ul class="plain"><li><a href="https://github.com/microsoft/DirectXTex/pull/746" target="_blank" rel="noopener"><span class="mono">#746</span> Implement FlipRotate without WIC for non-Windows platforms</a></li></ul></div><div class="row"><div class="mono key">microsoft/onnxruntime</div><ul class="plain"><li><a href="https://github.com/microsoft/onnxruntime/pull/33302" target="_blank" rel="noopener"><span class="mono">#33302</span> Accept an installed Microsoft.GSL 5</a></li></ul></div><div class="row"><div class="mono key">microsoft/vcpkg</div><ul class="plain"><li><a href="https://github.com/microsoft/vcpkg/pull/54133" target="_blank" rel="noopener"><span class="mono">#54133</span> [libkml] Fix C++20 builds against intrusive_ptr of incomplete types</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54157" target="_blank" rel="noopener"><span class="mono">#54157</span> [kfr] Update to 7.1.0</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54200" target="_blank" rel="noopener"><span class="mono">#54200</span> [raylib] Export link dependencies of the static library</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54418" target="_blank" rel="noopener"><span class="mono">#54418</span> [ms-gsl] Update to 5.0.1</a></li><li><a href="https://github.com/microsoft/vcpkg/pull/54129" target="_blank" rel="noopener"><span class="mono">#54129</span> [liblemon] Update to 2020-07-29</a></li></ul></div><div class="row"><div class="mono key">ARM-software/CMSIS-DSP</div><ul class="plain"><li><a href="https://github.com/ARM-software/CMSIS-DSP/pull/353" target="_blank" rel="noopener"><span class="mono">#353</span> Add arm_cmplx_mult_real_f64</a></li></ul></div><div class="row"><div class="mono key">OpenMathLib/OpenBLAS</div><ul class="plain"><li><a href="https://github.com/OpenMathLib/OpenBLAS/pull/6114" target="_blank" rel="noopener"><span class="mono">#6114</span> Fix ARMV9SME kernel selection in CMake cross builds</a></li></ul></div><div class="row"><div class="mono key">libkml/libkml</div><ul class="plain"><li><a href="https://github.com/libkml/libkml/pull/284" target="_blank" rel="noopener"><span class="mono">#284</span> Fix C++20 builds: declare intrusive_ptr hooks next to the smart pointers</a></li></ul></div>
-  </div>
-</section>
+<section id="projects" class="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2><p>Echo cancellation, noise suppression, tuners, engines and tools I've built on my own.</p></div>
+  <h3 class="sub">Audio &amp; DSP</h3><div class="projgrid"><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/aec-library" target="_blank" rel="noopener">aec-library</a></h4><p>Real-time acoustic echo cancellation for VoIP: NLMS with fixed-point support, double-talk detection, up to 8 channels, GoogleTest suites, a benchmark harness and an Android JNI binding. 29 stars.</p><p class="mono">C++17 · CMake · JNI</p></div><div class="proj"><h4>ESP32-S3 voice firmware <span class="note">private, code on request</span></h4><p>About 6,200 lines of firmware for the ESP32-S3 Korvo-2 board: echo cancellation task, platform abstraction layer, safety monitor, config manager, metrics, CLI and HTTP server.</p><p class="mono">C · C++ · ESP-IDF</p></div><div class="proj"><h4>Noise suppressor SDK <span class="note">private, code on request</span></h4><p>Three real-time noise suppression strategies (spectral subtraction, decision-directed Wiener, a trained GRU network) measured on a held-out test set. The GRU is the only one that improves intelligibility (+0.020 STOI, +0.285 PESQ) and runs at 2.8% CPU on an Android phone.</p><p class="mono">C++ · Python · Android NDK</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/NeuralEcho" target="_blank" rel="noopener">NeuralEcho</a></h4><p>Hybrid echo cancellation research platform: a SIMD-accelerated NLMS pre-filter in C++20 plus a convolutional-recurrent residual echo suppressor through ONNX Runtime from Rust.</p><p class="mono">C++20 · Rust · ONNX Runtime</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/ChimeraEngine" target="_blank" rel="noopener">Chimera Engine</a></h4><p>An element-based sample instrument plug-in inspired by workstation keyboards: layered elements, multisample zones, envelopes, LFOs, filters, modulation and effects.</p><p class="mono">C++20 · JUCE · CMake</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/AuraTuner" target="_blank" rel="noopener">AuraTuner</a></h4><p>Guitar and bass tuner with a shared C++ DSP core (harmonic product spectrum fused with autocorrelation for octave disambiguation) and a native Android app.</p><p class="mono">C++ · KissFFT · Kotlin · Jetpack Compose</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/SentinelAudio" target="_blank" rel="noopener">Sentinel Audio</a></h4><p>Automatic feedback suppression for live sound: FFT analysis at 48 kHz, three-stage detection, and notch control of a Behringer XR16 over OSC.</p><p class="mono">Python · OSC</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/radar_signal_ml" target="_blank" rel="noopener">Radar signal pipeline</a></h4><p>Deterministic signal-processing chain with an explainable ML classification layer, evaluated under noise.</p><p class="mono">Python · NumPy</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/Real-Time-Audio-Modulator-Demodulator-Simulator" target="_blank" rel="noopener">AM/FM modulator simulator</a></h4><p>Simulates a radio transmission chain: modulation, channel and demodulation in real time.</p><p class="mono">C++</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/Audio-Analyzer-with-CLA-Style-GUI" target="_blank" rel="noopener">Audio Analyzer</a></h4><p>Spectrum and level analyzer plug-in with a console-style GUI.</p><p class="mono">C++ · JUCE</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/DynamicMultiEffect" target="_blank" rel="noopener">Dynamic Multi-Effect</a></h4><p>VST3 multi-effect with real-time visualisation.</p><p class="mono">C++ · VST3</p></div></div><h3 class="sub">Mobile &amp; real-time</h3><div class="projgrid"><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/Forge" target="_blank" rel="noopener">Forge</a></h4><p>Low-latency audio engine and small DAW-style iOS app: a C++ TickEngine for sample-accurate timing, an Objective-C++ AVAudioEngine bridge and a SwiftUI front end.</p><p class="mono">C++ · Objective-C++ · SwiftUI</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/cross-platform-mobile-audio-engine" target="_blank" rel="noopener">Mobile audio engine</a></h4><p>Low-latency audio engine for Android and iOS on the native APIs (AAudio and Core Audio).</p><p class="mono">C++ · AAudio · Core Audio</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/Realtime-BPM" target="_blank" rel="noopener">Real-time BPM detector</a></h4><p>Live tempo detection from the microphone with native iOS and Android apps.</p><p class="mono">Swift · AVAudioEngine · Kotlin</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/Audio-Recorder-App" target="_blank" rel="noopener">Audio Recorder</a></h4><p>iOS recorder with a live waveform and filters.</p><p class="mono">Swift</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/realtime-audio-demo" target="_blank" rel="noopener">Real-time audio demo</a></h4><p>Microphone-to-speaker pass-through with PortAudio, written as a teaching project.</p><p class="mono">C++ · PortAudio</p></div></div><h3 class="sub">Systems &amp; tools</h3><div class="projgrid"><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/SecureComm-WIP" target="_blank" rel="noopener">CarrierBridge</a></h4><p>Privacy-first messaging platform for poor connectivity: end-to-end encryption with the Double Ratchet protocol, Go back end and Android client, with CI.</p><p class="mono">C++ · Go · Kotlin</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/AeroPlan" target="_blank" rel="noopener">AeroPlan</a></h4><p>Flight planner for MSFS, X-Plane and Prepar3D: A* routing, MapTiler maps, export to .pln, .fms and .lnmpln.</p><p class="mono">C++ · Qt</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/WinCompatShim" target="_blank" rel="noopener">WinCompatShim</a></h4><p>Windows API shims with fallbacks so newer DWM features degrade cleanly on Windows 10.</p><p class="mono">C++ · Win32</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/MediaLock" target="_blank" rel="noopener">MediaLock</a></h4><p>DRM simulator: machine-bound licence keys and encrypted media that only decrypts on the licensed machine.</p><p class="mono">C++ · Crypto++ · Qt</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/GameEngine" target="_blank" rel="noopener">GameEngine</a></h4><p>A small 3D engine on OpenGL 3.3 and SDL2.</p><p class="mono">C++ · OpenGL · SDL2</p></div><div class="proj"><h4><a href="https://github.com/Kiptoo-Deus/pulsehub" target="_blank" rel="noopener">pulsehub</a></h4><p>System monitoring dashboard prototype across a Rust and C++ boundary.</p><p class="mono">Rust · C++ · ImGui</p></div></div>
+</div></section>
 
-<section id="projects">
-  <h2><span>04</span>Projects</h2>
-  <div><h3 class="sub">Audio &amp; DSP</h3><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/aec-library" target="_blank" rel="noopener">aec-library</a></div><div><p>Real-time acoustic echo cancellation for VoIP: NLMS with fixed-point support, double-talk detection, up to 8 channels, GoogleTest suites, a benchmark harness and an Android JNI binding. 29 stars.</p><p class="mono">C++17 · CMake · JNI</p></div></div><div class="row"><div class="key name">ESP32-S3 voice firmware <span class="note">private, code on request</span></div><div><p>About 6,200 lines of firmware for the ESP32-S3 Korvo-2 board: echo cancellation task, platform abstraction layer, safety monitor, config manager, metrics, CLI and HTTP server.</p><p class="mono">C · C++ · ESP-IDF</p></div></div><div class="row"><div class="key name">Noise suppressor SDK <span class="note">private, code on request</span></div><div><p>Three real-time noise suppression strategies (spectral subtraction, decision-directed Wiener, a trained GRU network) measured on a held-out test set. The GRU is the only one that improves intelligibility (+0.020 STOI, +0.285 PESQ) and runs at 2.8% CPU on an Android phone.</p><p class="mono">C++ · Python · Android NDK</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/NeuralEcho" target="_blank" rel="noopener">NeuralEcho</a></div><div><p>Hybrid echo cancellation research platform: a SIMD-accelerated NLMS pre-filter in C++20 plus a convolutional-recurrent residual echo suppressor through ONNX Runtime from Rust.</p><p class="mono">C++20 · Rust · ONNX Runtime</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/ChimeraEngine" target="_blank" rel="noopener">Chimera Engine</a></div><div><p>An element-based sample instrument plug-in inspired by workstation keyboards: layered elements, multisample zones, envelopes, LFOs, filters, modulation and effects.</p><p class="mono">C++20 · JUCE · CMake</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/AuraTuner" target="_blank" rel="noopener">AuraTuner</a></div><div><p>Guitar and bass tuner with a shared C++ DSP core (harmonic product spectrum fused with autocorrelation for octave disambiguation) and a native Android app.</p><p class="mono">C++ · KissFFT · Kotlin · Jetpack Compose</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/SentinelAudio" target="_blank" rel="noopener">Sentinel Audio</a></div><div><p>Automatic feedback suppression for live sound: FFT analysis at 48 kHz, three-stage detection, and notch control of a Behringer XR16 over OSC.</p><p class="mono">Python · OSC</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/radar_signal_ml" target="_blank" rel="noopener">Radar signal pipeline</a></div><div><p>Deterministic signal-processing chain with an explainable ML classification layer, evaluated under noise.</p><p class="mono">Python · NumPy</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/Real-Time-Audio-Modulator-Demodulator-Simulator" target="_blank" rel="noopener">AM/FM modulator simulator</a></div><div><p>Simulates a radio transmission chain: modulation, channel and demodulation in real time.</p><p class="mono">C++</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/Audio-Analyzer-with-CLA-Style-GUI" target="_blank" rel="noopener">Audio Analyzer</a></div><div><p>Spectrum and level analyzer plug-in with a console-style GUI.</p><p class="mono">C++ · JUCE</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/DynamicMultiEffect" target="_blank" rel="noopener">Dynamic Multi-Effect</a></div><div><p>VST3 multi-effect with real-time visualisation.</p><p class="mono">C++ · VST3</p></div></div><h3 class="sub">Mobile &amp; real-time</h3><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/Forge" target="_blank" rel="noopener">Forge</a></div><div><p>Low-latency audio engine and small DAW-style iOS app: a C++ TickEngine for sample-accurate timing, an Objective-C++ AVAudioEngine bridge and a SwiftUI front end.</p><p class="mono">C++ · Objective-C++ · SwiftUI</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/cross-platform-mobile-audio-engine" target="_blank" rel="noopener">Mobile audio engine</a></div><div><p>Low-latency audio engine for Android and iOS on the native APIs (AAudio and Core Audio).</p><p class="mono">C++ · AAudio · Core Audio</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/Realtime-BPM" target="_blank" rel="noopener">Real-time BPM detector</a></div><div><p>Live tempo detection from the microphone with native iOS and Android apps.</p><p class="mono">Swift · AVAudioEngine · Kotlin</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/Audio-Recorder-App" target="_blank" rel="noopener">Audio Recorder</a></div><div><p>iOS recorder with a live waveform and filters.</p><p class="mono">Swift</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/realtime-audio-demo" target="_blank" rel="noopener">Real-time audio demo</a></div><div><p>Microphone-to-speaker pass-through with PortAudio, written as a teaching project.</p><p class="mono">C++ · PortAudio</p></div></div><h3 class="sub">Systems &amp; tools</h3><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/SecureComm-WIP" target="_blank" rel="noopener">CarrierBridge</a></div><div><p>Privacy-first messaging platform for poor connectivity: end-to-end encryption with the Double Ratchet protocol, Go back end and Android client, with CI.</p><p class="mono">C++ · Go · Kotlin</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/AeroPlan" target="_blank" rel="noopener">AeroPlan</a></div><div><p>Flight planner for MSFS, X-Plane and Prepar3D: A* routing, MapTiler maps, export to .pln, .fms and .lnmpln.</p><p class="mono">C++ · Qt</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/WinCompatShim" target="_blank" rel="noopener">WinCompatShim</a></div><div><p>Windows API shims with fallbacks so newer DWM features degrade cleanly on Windows 10.</p><p class="mono">C++ · Win32</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/MediaLock" target="_blank" rel="noopener">MediaLock</a></div><div><p>DRM simulator: machine-bound licence keys and encrypted media that only decrypts on the licensed machine.</p><p class="mono">C++ · Crypto++ · Qt</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/GameEngine" target="_blank" rel="noopener">GameEngine</a></div><div><p>A small 3D engine on OpenGL 3.3 and SDL2.</p><p class="mono">C++ · OpenGL · SDL2</p></div></div><div class="row"><div class="key name"><a href="https://github.com/Kiptoo-Deus/pulsehub" target="_blank" rel="noopener">pulsehub</a></div><div><p>System monitoring dashboard prototype across a Rust and C++ boundary.</p><p class="mono">Rust · C++ · ImGui</p></div></div></div>
-</section>
+<section id="experience" class="exp"><div class="wrap">
+  <div class="head"><h2>Experience</h2><p>Mostly remote, and part-time alongside my degree.</p></div>
+  <div class="row"><div class="mono key">Jun 2026 – Present</div><div><h3>Founder &amp; CTO, Savannah DSP</h3><p class="meta">Nairobi</p><ul><li>Started an audio plug-in company and lead a team of four. I write the plug-ins, their DSP and their UIs.</li><li>Shipped SpatialEQ on macOS, Windows and Android with VST3 and AU builds and one installer per platform.</li><li>Built Mawimbi and Mwangwi with Moonbase licensing, trials and universal macOS installers; launch is online on 11 Dec 2026.</li></ul></div></div><div class="row"><div class="mono key">Sep 2026 – Present</div><div><h3>Open source contributor, Microsoft, Canonical and upstream C/C++ projects</h3><p class="meta">Remote</p><ul><li>30 pull requests merged upstream: 24 in Microsoft repositories (vcpkg, vcpkg-tool, DirectX, SEAL, eBPF for Windows) and 4 in Canonical&#x27;s Multipass and Mir.</li><li>More under review in msquic, DirectXShaderCompiler, ONNX Runtime, CMSIS-DSP and OpenBLAS.</li></ul></div></div><div class="row"><div class="mono key">Feb 2026 – Jun 2026</div><div><h3>Native iOS &amp; watchOS Developer, IKONOBLAST</h3><p class="meta">Belgium (remote, freelance)</p><ul><li>Built native Swift and SwiftUI apps for iPhone and Apple Watch.</li></ul></div></div><div class="row"><div class="mono key">Nov 2024 – Jan 2026</div><div><h3>C++ Developer (Contract), Terror Audio</h3><p class="meta">Remote</p><ul><li>Core C++ developer on the company&#x27;s plug-ins and lead developer of Vulture Limiter.</li><li>Worked on the licensing and delivery back end and code signing.</li></ul></div></div><div class="row"><div class="mono key">Sep 2024 – Jul 2025</div><div><h3>C++ Developer, Abacus Internet Solutions</h3><p class="meta">Calgary (remote)</p><ul><li>C++ development for a Canadian software company.</li></ul></div></div><div class="row"><div class="mono key">Apr 2024 – Sep 2025</div><div><h3>C++ Developer (Freelance), Audiopunks</h3><p class="meta">Remote</p><ul><li>Worked on The Great British Spring, a spring reverb plug-in released in June 2024.</li></ul></div></div><div class="row"><div class="mono key">Dec 2023 – Sep 2024</div><div><h3>C++ Developer, Music Worx</h3><p class="meta">Switzerland (remote)</p><ul><li>Built a Flask API, ported the audio code to Android through the NDK, and made the installers and in-app updater.</li></ul></div></div>
+</div></section>
 
-<section id="experience">
-  <h2><span>05</span>Experience</h2>
-  <div>
-    <p class="lead">Mostly remote, and part-time alongside my degree.</p>
-    <div class="row"><div class="mono key">Jun 2026 – Present</div><div><h3>Founder &amp; CTO, Savannah DSP</h3><p class="meta">Nairobi</p><ul><li>Started an audio plug-in company and lead a team of four. I write the plug-ins, their DSP and their UIs.</li><li>Shipped SpatialEQ on macOS, Windows and Android with VST3 and AU builds and one installer per platform.</li><li>Built Mawimbi and Mwangwi with Moonbase licensing, trials and universal macOS installers; launch is online on 11 Dec 2026.</li></ul></div></div><div class="row"><div class="mono key">Sep 2026 – Present</div><div><h3>Open source contributor, Microsoft, Canonical and upstream C/C++ projects</h3><p class="meta">Remote</p><ul><li>30 pull requests merged upstream: 24 in Microsoft repositories (vcpkg, vcpkg-tool, DirectX, SEAL, eBPF for Windows) and 4 in Canonical&#x27;s Multipass and Mir.</li><li>More under review in msquic, DirectXShaderCompiler, ONNX Runtime, CMSIS-DSP and OpenBLAS.</li></ul></div></div><div class="row"><div class="mono key">Feb 2026 – Jun 2026</div><div><h3>Native iOS &amp; watchOS Developer, IKONOBLAST</h3><p class="meta">Belgium (remote, freelance)</p><ul><li>Built native Swift and SwiftUI apps for iPhone and Apple Watch.</li></ul></div></div><div class="row"><div class="mono key">Nov 2024 – Jan 2026</div><div><h3>C++ Developer (Contract), Terror Audio</h3><p class="meta">Remote</p><ul><li>Core C++ developer on the company&#x27;s plug-ins and lead developer of Vulture Limiter.</li><li>Worked on the licensing and delivery back end and code signing.</li></ul></div></div><div class="row"><div class="mono key">Sep 2024 – Jul 2025</div><div><h3>C++ Developer, Abacus Internet Solutions</h3><p class="meta">Calgary (remote)</p><ul><li>C++ development for a Canadian software company.</li></ul></div></div><div class="row"><div class="mono key">Apr 2024 – Sep 2025</div><div><h3>C++ Developer (Freelance), Audiopunks</h3><p class="meta">Remote</p><ul><li>Worked on The Great British Spring, a spring reverb plug-in released in June 2024.</li></ul></div></div><div class="row"><div class="mono key">Dec 2023 – Sep 2024</div><div><h3>C++ Developer, Music Worx</h3><p class="meta">Switzerland (remote)</p><ul><li>Built a Flask API, ported the audio code to Android through the NDK, and made the installers and in-app updater.</li></ul></div></div>
-  </div>
-</section>
-
-<section id="skills">
-  <h2><span>06</span>Skills</h2>
-  <div>
-    <div class="row"><div class="key">Languages</div><p>C++ (11–20), C, Swift, Objective-C++, Kotlin, Python, Rust (basic), Go (basic), TypeScript</p></div><div class="row"><div class="key">Audio</div><p>Real-time DSP, filters and EQ, adaptive filtering (NLMS), noise suppression, pitch and tempo detection, VST3, Audio Unit, VSTGUI, JUCE, Core Audio, WASAPI, AAudio, PortAudio</p></div><div class="row"><div class="key">Platforms</div><p>macOS, iOS, watchOS, Windows, Linux, Android NDK, ESP32-S3 (ESP-IDF)</p></div><div class="row"><div class="key">Build &amp; tooling</div><p>CMake, vcpkg, Xcode, MSVC, Clang, GCC, GitHub Actions, GoogleTest, pkg and Inno Setup installers</p></div><div class="row"><div class="key">UI &amp; 3D</div><p>Qt 6, SwiftUI, Jetpack Compose, Svelte, Vue, Blender (Python scripted renders for plug-in UIs)</p></div>
-    <div class="row"><div class="key">Education</div><p>BSc Information Technology, Kisii University, 2022 – 2026. Graduating December 2026.</p></div>
-    <h3 class="sub" style="margin-top:40px">Certifications</h3>
+<section id="skills"><div class="wrap">
+  <div class="head"><h2>Skills & certifications</h2></div>
+  <div class="skills">
+    <div>
+      <div class="row"><div class="key">Languages</div><p>C++ (11–20), C, Swift, Objective-C++, Kotlin, Python, Rust (basic), Go (basic), TypeScript</p></div><div class="row"><div class="key">Audio</div><p>Real-time DSP, filters and EQ, adaptive filtering (NLMS), noise suppression, pitch and tempo detection, VST3, Audio Unit, VSTGUI, JUCE, Core Audio, WASAPI, AAudio, PortAudio</p></div><div class="row"><div class="key">Platforms</div><p>macOS, iOS, watchOS, Windows, Linux, Android NDK, ESP32-S3 (ESP-IDF)</p></div><div class="row"><div class="key">Build &amp; tooling</div><p>CMake, vcpkg, Xcode, MSVC, Clang, GCC, GitHub Actions, GoogleTest, pkg and Inno Setup installers</p></div><div class="row"><div class="key">UI &amp; 3D</div><p>Qt 6, SwiftUI, Jetpack Compose, Svelte, Vue, Blender (Python scripted renders for plug-in UIs)</p></div>
+      <div class="row"><div class="key">Education</div><p>BSc Information Technology, Kisii University, 2022 – 2026. Graduating December 2026.</p></div>
+    </div>
     <ul class="certs"><li>CISSP</li><li>CRISC</li><li>CompTIA Network+</li><li>Microsoft Certified: DevOps Engineer Expert</li><li>Microsoft Certified: Azure Administrator Associate</li><li>Microsoft Certified: Azure Fundamentals (AZ-900)</li><li>AWS Certified Solutions Architect – Associate</li><li>AWS Certified DevOps Engineer – Professional</li><li>OCI Architect Associate</li><li>Oracle Certified DevOps Professional</li></ul>
   </div>
-</section>
+</div></section>
 
-<section id="contact" class="contact">
-  <h2><span>07</span>Contact</h2>
-  <div>
-    <p class="lead">Open to C++, audio and systems roles, contracts and collaborations.</p>
-    <p><a class="big" href="mailto:deusjoel150@gmail.com">deusjoel150@gmail.com</a></p>
-    <p><a href="https://www.linkedin.com/in/joel-kiptoo" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/Kiptoo-Deus" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://savannahdsp.com" target="_blank" rel="noopener">savannahdsp.com</a></p>
+<div class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together.</h2>
+  <p>Open to C++, audio and systems roles, contracts and collaborations.</p>
+  <a class="mail" href="mailto:deusjoel150@gmail.com">deusjoel150@gmail.com</a>
+  <div class="actions">
+    <a class="button ghost" href="https://www.linkedin.com/in/joel-kiptoo" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="button ghost" href="https://github.com/Kiptoo-Deus" target="_blank" rel="noopener">GitHub</a>
+    <a class="button ghost" href="https://savannahdsp.com" target="_blank" rel="noopener">savannahdsp.com</a>
   </div>
-</section>
+</div></div>
 
-<footer>© 2026 Joel Kiptoo · Nairobi, Kenya</footer>
-</div>
+<footer><div class="wrap">© 2026 Joel Kiptoo · Nairobi, Kenya</div></footer>
 </body>
 </html>
