@@ -44,8 +44,8 @@ CLIENT = [
               "to avoid zipper noise. I also built its licence-key and trial system, a separate licence generator "
               "app, and automated Windows and macOS builds.",
          stack="C++ · JUCE · VST3 · Audio Unit · GitHub Actions",
-         links=[]),
-    dict(name="The Great British Spring", tag="Audiopunks · Released 2024", img=None,
+         links=[("Terror Audio", "https://www.terroraudio.com/")]),
+    dict(name="The Great British Spring", tag="Audiopunks · Released 2024", img="img/gbs.jpg",
          text="A true-stereo spring reverb plug-in modelled on a pair of 1980s Accutronics spring tanks, "
               "with pre-delay, reverb time and filters added on top of the original hardware. "
               "Sold commercially in AU, VST3 and AAX for macOS and Windows, and endorsed by mix engineers "
